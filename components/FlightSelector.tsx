@@ -35,92 +35,134 @@ export default function FlightSelector({
 
       <div className="p-4">
         <div className="mb-4">
-          <h4 className="text-sm font-medium text-silver mb-2">Select Outbound Flight</h4>
+          <h4 className="text-sm font-medium text-silver mb-2">
+            {flightOption.outbound.length > 1 ? "Select Outbound Flight" : "Outbound Flight"}
+          </h4>
           <div className="space-y-2">
-            {flightOption.outbound.map((flight, idx) => (
-              <button
-                key={idx}
-                onClick={() => setSelectedOutbound(idx)}
-                className={`w-full flex items-center justify-between rounded-lg p-3 transition-all ${
-                  selectedOutbound === idx
-                    ? "bg-pink/20 border-2 border-pink"
-                    : "bg-background/50 border-2 border-transparent hover:border-silver-dark/50"
-                }`}
-              >
+            {flightOption.outbound.length === 1 ? (
+              <div className="w-full flex items-center justify-between rounded-lg p-3 bg-background/50 border-2 border-silver-dark/20">
                 <div className="flex-1 text-left">
                   <div className="flex items-center gap-2">
-                    <p className="text-sm font-medium text-white">{flight.route}</p>
-                    {flight.date && (
+                    <p className="text-sm font-medium text-white">{outboundFlight.route}</p>
+                    {outboundFlight.date && (
                       <span className="text-xs bg-pink/20 text-pink px-2 py-0.5 rounded">
-                        {flight.date}
+                        {outboundFlight.date}
                       </span>
                     )}
                   </div>
                   <p className="text-xs text-silver">
-                    {flight.airline} • {flight.departureTime} → {flight.arrivalTime}
+                    {outboundFlight.airline} • {outboundFlight.departureTime} → {outboundFlight.arrivalTime}
                   </p>
                 </div>
-                <div className="flex items-center gap-2">
-                  <p className={`font-semibold ${selectedOutbound === idx ? "text-pink" : "text-silver"}`}>
-                    £{flight.price.toFixed(2)}
-                  </p>
-                  <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                    selectedOutbound === idx ? "border-pink bg-pink" : "border-silver-dark"
-                  }`}>
-                    {selectedOutbound === idx && (
-                      <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </svg>
-                    )}
+                <p className="font-semibold text-pink">£{outboundFlight.price.toFixed(2)}</p>
+              </div>
+            ) : (
+              flightOption.outbound.map((flight, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setSelectedOutbound(idx)}
+                  className={`w-full flex items-center justify-between rounded-lg p-3 transition-all ${
+                    selectedOutbound === idx
+                      ? "bg-pink/20 border-2 border-pink"
+                      : "bg-background/50 border-2 border-transparent hover:border-silver-dark/50"
+                  }`}
+                >
+                  <div className="flex-1 text-left">
+                    <div className="flex items-center gap-2">
+                      <p className="text-sm font-medium text-white">{flight.route}</p>
+                      {flight.date && (
+                        <span className="text-xs bg-pink/20 text-pink px-2 py-0.5 rounded">
+                          {flight.date}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-silver">
+                      {flight.airline} • {flight.departureTime} → {flight.arrivalTime}
+                    </p>
                   </div>
-                </div>
-              </button>
-            ))}
+                  <div className="flex items-center gap-2">
+                    <p className={`font-semibold ${selectedOutbound === idx ? "text-pink" : "text-silver"}`}>
+                      £{flight.price.toFixed(2)}
+                    </p>
+                    <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                      selectedOutbound === idx ? "border-pink bg-pink" : "border-silver-dark"
+                    }`}>
+                      {selectedOutbound === idx && (
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      )}
+                    </div>
+                  </div>
+                </button>
+              ))
+            )}
           </div>
         </div>
 
         <div className="mb-4">
-          <h4 className="text-sm font-medium text-silver mb-2">Select Return Flight</h4>
+          <h4 className="text-sm font-medium text-silver mb-2">
+            {flightOption.inbound.length > 1 ? "Select Return Flight" : "Return Flight"}
+          </h4>
           <div className="space-y-2">
-            {flightOption.inbound.map((flight, idx) => (
-              <button
-                key={idx}
-                onClick={() => setSelectedInbound(idx)}
-                className={`w-full flex items-center justify-between rounded-lg p-3 transition-all ${
-                  selectedInbound === idx
-                    ? "bg-pink/20 border-2 border-pink"
-                    : "bg-background/50 border-2 border-transparent hover:border-silver-dark/50"
-                }`}
-              >
+            {flightOption.inbound.length === 1 ? (
+              <div className="w-full flex items-center justify-between rounded-lg p-3 bg-background/50 border-2 border-silver-dark/20">
                 <div className="flex-1 text-left">
                   <div className="flex items-center gap-2">
-                    <p className="text-sm font-medium text-white">{flight.route}</p>
-                    {flight.date && (
+                    <p className="text-sm font-medium text-white">{inboundFlight.route}</p>
+                    {inboundFlight.date && (
                       <span className="text-xs bg-pink/20 text-pink px-2 py-0.5 rounded">
-                        {flight.date}
+                        {inboundFlight.date}
                       </span>
                     )}
                   </div>
                   <p className="text-xs text-silver">
-                    {flight.airline} • {flight.departureTime} → {flight.arrivalTime}
+                    {inboundFlight.airline} • {inboundFlight.departureTime} → {inboundFlight.arrivalTime}
                   </p>
                 </div>
-                <div className="flex items-center gap-2">
-                  <p className={`font-semibold ${selectedInbound === idx ? "text-pink" : "text-silver"}`}>
-                    £{flight.price.toFixed(2)}
-                  </p>
-                  <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                    selectedInbound === idx ? "border-pink bg-pink" : "border-silver-dark"
-                  }`}>
-                    {selectedInbound === idx && (
-                      <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </svg>
-                    )}
+                <p className="font-semibold text-pink">£{inboundFlight.price.toFixed(2)}</p>
+              </div>
+            ) : (
+              flightOption.inbound.map((flight, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setSelectedInbound(idx)}
+                  className={`w-full flex items-center justify-between rounded-lg p-3 transition-all ${
+                    selectedInbound === idx
+                      ? "bg-pink/20 border-2 border-pink"
+                      : "bg-background/50 border-2 border-transparent hover:border-silver-dark/50"
+                  }`}
+                >
+                  <div className="flex-1 text-left">
+                    <div className="flex items-center gap-2">
+                      <p className="text-sm font-medium text-white">{flight.route}</p>
+                      {flight.date && (
+                        <span className="text-xs bg-pink/20 text-pink px-2 py-0.5 rounded">
+                          {flight.date}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-silver">
+                      {flight.airline} • {flight.departureTime} → {flight.arrivalTime}
+                    </p>
                   </div>
-                </div>
-              </button>
-            ))}
+                  <div className="flex items-center gap-2">
+                    <p className={`font-semibold ${selectedInbound === idx ? "text-pink" : "text-silver"}`}>
+                      £{flight.price.toFixed(2)}
+                    </p>
+                    <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                      selectedInbound === idx ? "border-pink bg-pink" : "border-silver-dark"
+                    }`}>
+                      {selectedInbound === idx && (
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      )}
+                    </div>
+                  </div>
+                </button>
+              ))
+            )}
           </div>
         </div>
 
