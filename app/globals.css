@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0a0a0a;
+  --color-card: #1a1a1a;
+  --color-card-hover: #252525;
+  --color-pink: #ec4899;
+  --color-pink-light: #f472b6;
+  --color-pink-dark: #db2777;
+  --color-silver: #a1a1aa;
+  --color-silver-light: #d4d4d8;
+  --color-silver-dark: #71717a;
+}
+
+body {
+  background-color: var(--color-background);
+  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.text-gradient {
+  background: linear-gradient(to right, var(--color-pink), var(--color-pink-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
