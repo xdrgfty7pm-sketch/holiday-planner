@@ -307,6 +307,150 @@ export const holidays: Holiday[] = [
     },
     accommodationPerNight: 50,
   },
+  {
+    id: "madrid",
+    destination: "Madrid",
+    country: "Spain",
+    dates: "27th Feb - 2nd Mar",
+    startDate: "2025-02-27",
+    endDate: "2025-03-02",
+    nights: 3,
+    description:
+      "Madrid, Spain's vibrant capital, offers world-class art museums, beautiful parks, and an incredible food scene. Explore the Prado and Reina Sofía museums, stroll through Retiro Park, and experience the city's famous tapas culture and lively nightlife.",
+    highlights: [
+      "Prado Museum & Reina Sofía",
+      "Retiro Park & Crystal Palace",
+      "Tapas crawl in La Latina",
+      "Plaza Mayor & Royal Palace",
+      "Vibrant nightlife & rooftop bars",
+    ],
+    imageUrl:
+      "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=1200&q=80",
+    weather: {
+      tempLow: 8,
+      tempHigh: 14,
+      description: "Cool but pleasant. Bring a jacket for evenings.",
+    },
+    flights: {
+      bristol: {
+        city: "Bristol",
+        outbound: [
+          {
+            route: "Bristol → Madrid",
+            airline: "EasyJet",
+            departureTime: "06:15",
+            arrivalTime: "09:35",
+            price: 35.99,
+          },
+        ],
+        inbound: [
+          {
+            route: "Madrid → Bristol",
+            airline: "EasyJet",
+            departureTime: "17:35",
+            arrivalTime: "18:50",
+            price: 30.99,
+          },
+        ],
+        totalMin: 66.98,
+      },
+      manchester: {
+        city: "Manchester",
+        outbound: [
+          {
+            route: "Manchester → Madrid",
+            airline: "Ryanair",
+            departureTime: "06:15",
+            arrivalTime: "09:55",
+            price: 41.35,
+          },
+        ],
+        inbound: [
+          {
+            route: "Madrid → Manchester",
+            airline: "Ryanair",
+            departureTime: "20:00",
+            arrivalTime: "21:40",
+            price: 38.99,
+          },
+        ],
+        totalMin: 80.34,
+      },
+    },
+    accommodationPerNight: 50,
+  },
+  {
+    id: "barcelona",
+    destination: "Barcelona",
+    country: "Spain",
+    dates: "28th Feb - 3rd Mar",
+    startDate: "2025-02-28",
+    endDate: "2025-03-03",
+    nights: 3,
+    description:
+      "Barcelona is a stunning Mediterranean city famous for Gaudí's incredible architecture, beautiful beaches, and vibrant street life. Explore the Gothic Quarter, marvel at the Sagrada Família, and enjoy delicious Catalan cuisine along La Rambla.",
+    highlights: [
+      "Sagrada Família & Park Güell",
+      "Gothic Quarter & La Rambla",
+      "Barceloneta Beach",
+      "Tapas & Catalan cuisine",
+      "Camp Nou (FC Barcelona stadium)",
+    ],
+    imageUrl:
+      "https://images.unsplash.com/photo-1583422409516-2895a77efded?w=1200&q=80",
+    weather: {
+      tempLow: 9,
+      tempHigh: 15,
+      description: "Mild Mediterranean weather. Light layers recommended.",
+    },
+    flights: {
+      bristol: {
+        city: "Bristol",
+        outbound: [
+          {
+            route: "Bristol → Barcelona",
+            airline: "Ryanair",
+            departureTime: "07:35",
+            arrivalTime: "11:00",
+            price: 24.13,
+          },
+        ],
+        inbound: [
+          {
+            route: "Barcelona → Bristol",
+            airline: "EasyJet",
+            departureTime: "10:55",
+            arrivalTime: "12:20",
+            price: 20.99,
+          },
+        ],
+        totalMin: 45.12,
+      },
+      manchester: {
+        city: "Manchester",
+        outbound: [
+          {
+            route: "Manchester → Barcelona",
+            airline: "Ryanair",
+            departureTime: "09:15",
+            arrivalTime: "12:50",
+            price: 24.99,
+          },
+        ],
+        inbound: [
+          {
+            route: "Barcelona → Manchester",
+            airline: "Ryanair",
+            departureTime: "10:40",
+            arrivalTime: "12:15",
+            price: 58.88,
+          },
+        ],
+        totalMin: 83.87,
+      },
+    },
+    accommodationPerNight: 50,
+  },
 ];
 
 export function getHolidayById(id: string): Holiday | undefined {
